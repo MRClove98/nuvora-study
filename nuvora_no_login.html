@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7560d8">
+<title>Nuvora — Free Study Workspace</title>
+<meta name="description" content="A free, AI-free study workspace for notes, flashcards, quizzes, tasks and focus sessions.">
+<style>
+:root{--purple:#7864dc;--purple-dark:#5d49bd;--lav:#f0edff;--ink:#242139;--muted:#858198;--line:#ece9f4;--bg:#f8f7fc;--white:#fff;--green:#25966a;--shadow:0 12px 34px #33235d0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:22px;letter-spacing:-1px;padding:2px 10px 30px}.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#9c8bf4,#6552ca);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 6px 14px #7864dc44}.nav-label{font-size:10px;color:#aaa5b8;font-weight:800;letter-spacing:1.2px;padding:12px 11px 8px}.nav button{border:0;background:transparent;color:#777287;width:100%;display:flex;align-items:center;gap:12px;padding:11px;border-radius:10px;text-align:left;margin:2px 0;font-weight:600}.nav button:hover,.nav button.active{background:var(--lav);color:var(--purple-dark)}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.profile{border-top:1px solid var(--line);padding:17px 7px 0;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:#eee9ff;color:#6652c8;display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.main{margin-left:245px;width:calc(100% - 245px);padding:28px 38px 55px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.welcome h1{font-size:25px;letter-spacing:-.8px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}.pill{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:#6e687e}.btn{border:0;background:var(--purple);color:#fff;border-radius:10px;padding:11px 16px;font-weight:750;box-shadow:0 5px 13px #7864dc25}.btn:hover{background:var(--purple-dark)}.btn.secondary{background:#f0edff;color:var(--purple-dark);box-shadow:none}.btn.ghost{background:#fff;color:#686278;border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 11px;font-size:12px}.view{display:none}.view.active{display:block}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .label{color:var(--muted);font-size:12px;font-weight:650}.stat strong{display:block;font-size:26px;letter-spacing:-1px;margin-top:8px}.stat .symbol{width:35px;height:35px;border-radius:11px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-size:17px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.3px}.section-head p{color:var(--muted);margin:5px 0 0;font-size:12px}.two-col{grid-template-columns:1.45fr 1fr}.subject-list{display:grid;gap:13px}.subject{display:flex;align-items:center;gap:12px}.subject-icon{width:40px;height:40px;border-radius:12px;background:#f0edff;display:grid;place-items:center;font-size:18px}.subject-info{flex:1}.subject-info b{font-size:12px}.subject-info small{display:block;color:var(--muted);margin-top:4px}.progress{height:6px;border-radius:20px;background:#f0eef5;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#9a8bed,#705bd3);border-radius:20px}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f1f7}.task:last-child{border:0}.task input{accent-color:var(--purple);width:16px;height:16px}.task.done span{text-decoration:line-through;color:#aaa}.task span{flex:1;font-size:12px}.task small{color:var(--muted);font-size:10px}.quick-grid{grid-template-columns:repeat(4,1fr)}.quick{border:1px solid var(--line);background:white;border-radius:14px;padding:16px;text-align:left;color:var(--ink)}.quick:hover{border-color:#c7bdf7;transform:translateY(-1px)}.quick .qicon{font-size:21px;margin-bottom:10px}.quick b{display:block;font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.page-title{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}.page-sub{color:var(--muted);margin:0 0 22px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.field{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none;width:100%}.field:focus{border-color:#a99bea;box-shadow:0 0 0 3px #7864dc16}textarea.field{min-height:115px;resize:vertical}.material-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.material{min-height:145px;display:flex;flex-direction:column}.material .tag{font-size:10px;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.7px}.material h3{font-size:14px;margin:10px 0 6px}.material p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.material footer{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.empty{padding:35px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin:8px}.modal-backdrop{position:fixed;inset:0;background:#17132677;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:white;width:min(540px,100%);border-radius:18px;padding:23px;box-shadow:0 20px 70px #1c163c33;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0;font-size:18px}.close{border:0;background:#f3f1f8;border-radius:8px;width:30px;height:30px}.form-row{display:grid;gap:7px;margin:12px 0}.form-row label{font-size:11px;font-weight:750;color:#696479}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.flashcard{min-height:210px;border:1px solid #e7e1ff;background:linear-gradient(145deg,#fbfaff,#f0edff);border-radius:18px;display:grid;place-items:center;text-align:center;padding:25px;cursor:pointer}.flashcard .hint{font-size:10px;color:var(--purple);font-weight:800;letter-spacing:1px}.flashcard h2{font-size:22px;max-width:500px}.flashcard p{color:var(--muted);font-size:12px}.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:10px;padding:12px;margin:8px 0}.quiz-option:hover{border-color:#a99bea;background:#fbfaff}.quiz-option.selected{border-color:var(--purple);background:var(--lav)}.chat{height:390px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.bubble{max-width:85%;padding:11px 13px;border-radius:13px;margin:8px 0;font-size:12px;line-height:1.6;white-space:pre-wrap}.bubble.ai{background:#f2efff;border-top-left-radius:4px}.bubble.me{background:#7864dc;color:white;margin-left:auto;border-top-right-radius:4px}.chat-form{display:flex;gap:8px;margin-top:10px}.chat-form input{flex:1}.timer{text-align:center;padding:28px}.timer-time{font-size:66px;font-weight:850;letter-spacing:-3px;color:var(--purple);font-variant-numeric:tabular-nums}.timer-controls{display:flex;justify-content:center;gap:9px}.pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.price-card{position:relative}.price-card.featured{border:2px solid #a697ed}.ribbon{position:absolute;right:15px;top:15px;font-size:9px;background:var(--lav);color:var(--purple-dark);padding:5px 8px;border-radius:20px;font-weight:850}.price{font-size:32px;font-weight:850;letter-spacing:-1.5px;margin:15px 0 5px}.price small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}.features{padding:12px 0 18px;list-style:none;min-height:155px}.features li{padding:8px 0;border-bottom:1px solid #f3f1f7;font-size:12px;color:#696479}.features li:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}.note{font-size:11px;color:var(--muted);line-height:1.6}.mobile-menu{display:none}.toast{position:fixed;bottom:20px;right:20px;background:#27223b;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;z-index:40;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.main{padding:24px}.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.material-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{width:70px;padding:18px 8px}.brand{padding:0 9px 25px}.brand-name,.nav-label,.nav button span,.profile .profile-info{display:none}.nav button{justify-content:center;padding:12px 5px}.nav .ico{font-size:19px}.profile{justify-content:center;padding:15px 0 0}.main{margin-left:70px;width:calc(100% - 70px);padding:20px 14px 40px}.topbar{align-items:flex-start}.welcome h1{font-size:20px}.welcome p{font-size:11px}.top-actions .pill{display:none}.two-col{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}.material-grid{grid-template-columns:1fr}.stats{gap:10px}.card{padding:15px}.stat strong{font-size:22px}.page-title{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div class="app" id="mainApp">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><span class="brand-name">nuvora</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="home"><span class="ico">⌂</span><span>Dashboard</span></button>
+    <button data-view="notes"><span class="ico">▤</span><span>My notes</span></button>
+    <button data-view="flashcards"><span class="ico">▣</span><span>Flashcards</span></button>
+    <button data-view="quizzes"><span class="ico">✎</span><span>Quizzes</span></button>
+    
+    <button data-view="tasks"><span class="ico">☑</span><span>Tasks</span></button>
+    <button data-view="focus"><span class="ico">◷</span><span>Focus timer</span></button>
+  </nav>
+  <div class="nav-label">YOUR SPACE</div>
+  <nav class="nav">
+    <button data-view="pricing"><span class="ico">＄</span><span>Plans & pricing</span></button>
+    <button data-view="account"><span class="ico">⚙</span><span>Settings</span></button>
+  </nav>
+  <div class="side-bottom"><div class="profile"><div class="avatar" id="avatar">S</div><div class="profile-info"><b id="profileName">Student</b><small>Free workspace</small></div></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="welcome"><h1 id="greeting">Good morning! 👋</h1><p>Ready to make progress today?</p></div><div class="top-actions"><span class="pill" id="todayLabel">Your study space</span><button class="btn" onclick="openNoteModal()">＋ New note</button></div></header>
+
+  <section class="view active" id="view-home">
+    <div class="grid stats">
+      <div class="card stat"><div><div class="label">Study streak</div><strong id="streak">1 day</strong></div><div class="symbol">🔥</div></div>
+      <div class="card stat"><div><div class="label">Notes created</div><strong id="noteCount">0</strong></div><div class="symbol">▤</div></div>
+      <div class="card stat"><div><div class="label">Flashcards</div><strong id="cardCount">0</strong></div><div class="symbol">▣</div></div>
+      <div class="card stat"><div><div class="label">Tasks completed</div><strong id="taskCount">0</strong></div><div class="symbol">✓</div></div>
+    </div>
+    <div class="section-head"><div><h2>Quick launch</h2><p>Jump straight into a study session.</p></div></div>
+    <div class="grid quick-grid">
+      <button class="quick" onclick="openNoteModal()"><div class="qicon">📝</div><b>Create notes</b><small>Capture what you learn</small></button>
+      <button class="quick" onclick="showView('flashcards')"><div class="qicon">🗂️</div><b>Revise flashcards</b><small>Test your memory</small></button>
+      <button class="quick" onclick="showView('quizzes')"><div class="qicon">🧠</div><b>Take a quiz</b><small>Check your knowledge</small></button>
+      <button class="quick" onclick="showView('focus')"><div class="qicon">⏱️</div><b>Start focusing</b><small>Begin a study session</small></button>
+    </div>
+    <div class="grid two-col">
+      <div><div class="section-head"><div><h2>Recent study materials</h2><p>Your latest notes and resources.</p></div><button class="btn ghost small" onclick="showView('notes')">View all</button></div><div class="card" id="recentMaterials"></div></div>
+      <div><div class="section-head"><div><h2>Today's tasks</h2><p>Small steps add up.</p></div><button class="btn ghost small" onclick="showView('tasks')">Manage</button></div><div class="card" id="homeTasks"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-notes">
+    <h1 class="page-title">My notes</h1><p class="page-sub">Keep your ideas, lessons and revision notes together.</p>
+    <div class="toolbar"><input class="field" id="noteSearch" placeholder="Search your notes…" style="max-width:320px" oninput="renderNotes()"><button class="btn" onclick="openNoteModal()">＋ Create note</button><button class="btn secondary" onclick="document.getElementById('pdfInput').click()">↑ Import PDF</button><input id="pdfInput" type="file" accept="application/pdf" hidden onchange="handlePdf(this.files[0])"></div>
+    <div class="grid material-grid" id="notesGrid"></div>
+    <p class="note" style="margin-top:15px">PDF import in this standalone version saves the PDF filename in your study library. It does not extract PDF text.</p>
+  </section>
+
+  <section class="view" id="view-flashcards">
+    <h1 class="page-title">Flashcards</h1><p class="page-sub">Flip through cards and actively recall what you know.</p>
+    <div class="card" style="max-width:760px;margin:auto">
+      <div class="toolbar" style="justify-content:space-between"><span class="pill" id="flashPosition">Card 1 of 1</span><button class="btn secondary small" onclick="openFlashModal()">＋ Add flashcard</button></div>
+      <div class="flashcard" onclick="flipCard()"><div><div class="hint" id="flashHint">QUESTION · TAP TO FLIP</div><h2 id="flashText">Create your first flashcard</h2><p id="flashSub">Add a question and answer to begin.</p></div></div>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:15px"><button class="btn ghost" onclick="prevCard()">← Previous</button><button class="btn" onclick="nextCard()">Next →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-quizzes">
+    <h1 class="page-title">Quizzes</h1><p class="page-sub">Quick practice to find out what you've understood.</p>
+    <div class="card" style="max-width:760px;margin:auto" id="quizBox">
+      <div class="toolbar"><span class="pill">General knowledge · Demo quiz</span><span class="pill" id="quizProgress">Question 1 / 5</span></div>
+      <h2 id="quizQuestion" style="font-size:19px;line-height:1.4">Loading quiz…</h2><div id="quizOptions"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><span class="note" id="quizFeedback">Choose an answer.</span><button class="btn" id="quizNext" onclick="nextQuestion()">Next question →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-tasks">
+    <h1 class="page-title">Tasks</h1><p class="page-sub">Plan your revision and keep track of what needs doing.</p>
+    <div class="toolbar"><input class="field" id="taskInput" placeholder="Add a study task…" style="max-width:420px"><button class="btn" onclick="addTask()">＋ Add task</button></div>
+    <div class="card" style="max-width:760px" id="taskList"></div>
+  </section>
+
+  <section class="view" id="view-focus">
+    <h1 class="page-title">Focus timer</h1><p class="page-sub">Work in focused blocks and take regular breaks.</p>
+    <div class="card timer" style="max-width:600px;margin:auto"><span class="pill" id="timerMode">Focus session</span><div class="timer-time" id="timerDisplay">25:00</div><p class="note">A simple 25-minute study session.</p><div class="timer-controls"><button class="btn" id="timerStart" onclick="toggleTimer()">Start focus</button><button class="btn ghost" onclick="resetTimer()">Reset</button><button class="btn secondary" onclick="setBreak()">5 min break</button></div></div>
+  </section>
+
+  <section class="view" id="view-pricing">
+    <h1 class="page-title">Nuvora is free</h1>
+    <p class="page-sub">All study tools are available at no cost. No subscriptions or payment details.</p>
+    <div class="card price-card featured" style="max-width:560px">
+      <span class="ribbon">FREE FOR EVERYONE</span>
+      <b>Nuvora Study</b>
+      <div class="price">฿0 <small>/ month</small></div>
+      <p class="note">Use the study workspace without paying.</p>
+      <ul class="features">
+        <li>Dashboard and study overview</li>
+        <li>Notes and personal study library</li>
+        <li>Flashcards and revision</li>
+        <li>Practice quizzes</li>
+        <li>Tasks and focus timer</li>
+        <li>Local data export</li>
+      </ul>
+      <button class="btn" style="width:100%" onclick="showView('home')">Go to my workspace</button>
+    </div>
+    <p class="note" style="margin-top:17px">Nuvora is free to use. No sign-in, AI or payment processing is required.</p>
+  </section>
+
+  <section class="view" id="view-account">
+    <h1 class="page-title">Settings</h1><p class="page-sub">Your display name and study preferences.</p>
+    <div class="card" style="max-width:650px"><div class="form-row"><label>Storage</label><div class="pill">This browser on this device</div></div><div class="form-row"><label>Your display name</label><input class="field" id="displayName" placeholder="Student"></div><div class="form-row"><label>Study goal</label><input class="field" id="studyGoal" placeholder="e.g. Revise maths for 30 minutes daily"></div><button class="btn" onclick="saveProfile()">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button class="btn ghost" onclick="exportData()">Export my study data</button> <button class="btn ghost" onclick="clearData()">Clear saved data</button></div>
+  </section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="noteModal"><div class="modal"><div class="modal-head"><h2>Create a note</h2><button class="close" onclick="closeModal('noteModal')">✕</button></div><form onsubmit="saveNote(event)"><div class="form-row"><label>Title</label><input class="field" id="noteTitle" required placeholder="e.g. Photosynthesis"></div><div class="form-row"><label>Subject</label><select class="field" id="noteSubject"><option>Science</option><option>Maths</option><option>English</option><option>Computer Science</option><option>History</option><option>Geography</option><option>Other</option></select></div><div class="form-row"><label>Content</label><textarea class="field" id="noteContent" required placeholder="Write your notes here…"></textarea></div><div class="form-actions"><button type="button" class="btn ghost" onclick="closeModal('noteModal')">Cancel</button><button class="btn">Save note</button></div></form></div></div>
+
+<div class="modal-backdrop" id="flashModal"><div class="modal"><div class="modal-head"><h2>Add a flashcard</h2><button class="close" onclick="closeModal('flashModal')">✕</button></div><form onsubmit="saveFlash(event)"><div class="form-row"><label>Question / front</label><textarea class="field" id="flashFront" required placeholder="What is…?"></textarea></div><div class="form-row"><label>Answer / back</label><textarea class="field" id="flashBack" required placeholder="The answer is…"></textarea></div><div class="form-actions"><button type="button" class="btn ghost" onclick="closeModal('flashModal')">Cancel</button><button class="btn">Save flashcard</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('nuvora_'+key))??fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem('nuvora_'+key,JSON.stringify(value));
+let notes=load('notes',[]), cards=load('cards',[]), tasks=load('tasks',[{text:'Review today’s class notes',done:false},{text:'Complete maths practice',done:false}]);
+let profile=load('profile',{name:'Student',goal:''}), cardIndex=0, flipped=false, quizIndex=0, quizScore=0, selected=-1, timerSeconds=1500, timerInterval=null;
+const quiz=[{q:'Which organelle is known as the powerhouse of the cell?',o:['Nucleus','Mitochondrion','Ribosome','Cell membrane'],a:1,e:'Mitochondria release usable energy through cellular respiration.'},{q:'What is 12 × 8?',o:['86','92','96','108'],a:2,e:'12 multiplied by 8 equals 96.'},{q:'Which gas do plants absorb for photosynthesis?',o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],a:2,e:'Plants use carbon dioxide and water to make glucose.'},{q:'What is the largest planet in our Solar System?',o:['Earth','Saturn','Neptune','Jupiter'],a:3,e:'Jupiter is the largest planet in our Solar System.'},{q:'Which data type represents true or false?',o:['String','Boolean','Integer','Float'],a:1,e:'A Boolean value is either true or false.'}];
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='notes')renderNotes();if(name==='tasks')renderTasks();if(name==='flashcards')renderFlash();if(name==='quizzes')renderQuiz();if(name==='home')renderHome();if(name==='account'){$('displayName').value=profile.name;$('studyGoal').value=profile.goal}window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function openNoteModal(){$('noteModal').classList.add('show');$('noteTitle').focus()}function openFlashModal(){$('flashModal').classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
+function saveNote(e){e.preventDefault();notes.unshift({id:Date.now(),title:$('noteTitle').value.trim(),subject:$('noteSubject').value,content:$('noteContent').value.trim(),date:new Date().toLocaleDateString()});save('notes',notes);e.target.reset();closeModal('noteModal');renderNotes();renderHome();toast('Note saved!')}
+function renderNotes(){let q=($('noteSearch')?.value||'').toLowerCase();let list=notes.filter(n=>(n.title+n.subject+n.content).toLowerCase().includes(q));$('notesGrid').innerHTML=list.length?list.map(n=>`<article class="card material"><span class="tag">${esc(n.subject)}</span><h3>${esc(n.title)}</h3><p>${esc(n.content.slice(0,130))}${n.content.length>130?'…':''}</p><footer><span>${esc(n.date)}</span><button class="btn ghost small" onclick="deleteNote(${n.id})">Delete</button></footer></article>`).join(''):'<div class="card empty" style="grid-column:1/-1">📝<b>No notes yet</b>Create your first note to start building your study library.</div>'}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);save('notes',notes);renderNotes();renderHome()}
+function handlePdf(file){if(!file)return;if(file.type!=='application/pdf'){toast('Please choose a PDF file.');return}notes.unshift({id:Date.now(),title:file.name.replace(/\.pdf$/i,''),subject:'Imported PDF',content:'PDF file selected. Full PDF text extraction requires the Nuvora backend.',date:new Date().toLocaleDateString()});save('notes',notes);renderNotes();renderHome();toast('PDF file added to your library (filename only).')}
+function saveFlash(e){e.preventDefault();cards.push({front:$('flashFront').value.trim(),back:$('flashBack').value.trim()});save('cards',cards);e.target.reset();closeModal('flashModal');renderFlash();renderHome();toast('Flashcard added!')}
+function renderFlash(){if(!cards.length){$('flashPosition').textContent='No cards yet';$('flashHint').textContent='GET STARTED';$('flashText').textContent='Create your first flashcard';$('flashSub').textContent='Add a question and answer to begin.';return}cardIndex=(cardIndex+cards.length)%cards.length;flipped=false;$('flashPosition').textContent=`Card ${cardIndex+1} of ${cards.length}`;$('flashHint').textContent='QUESTION · TAP TO FLIP';$('flashText').textContent=cards[cardIndex].front;$('flashSub').textContent='Think of the answer, then tap the card.'}
+function flipCard(){if(!cards.length)return;flipped=!flipped;$('flashHint').textContent=flipped?'ANSWER':'QUESTION · TAP TO FLIP';$('flashText').textContent=flipped?cards[cardIndex].back:cards[cardIndex].front;$('flashSub').textContent=flipped?'Tap again to see the question.':'Think of the answer, then tap the card.'}
+function nextCard(){if(cards.length){cardIndex=(cardIndex+1)%cards.length;renderFlash()}}function prevCard(){if(cards.length){cardIndex=(cardIndex-1+cards.length)%cards.length;renderFlash()}}
+function renderQuiz(){let q=quiz[quizIndex];if(!q){$('quizBox').innerHTML=`<div class="empty"><div style="font-size:35px">🎉</div><h2>Quiz complete!</h2><p>You scored <b>${quizScore} / ${quiz.length}</b>.</p><button class="btn" onclick="restartQuiz()">Try again</button></div>`;return}$('quizProgress').textContent=`Question ${quizIndex+1} / ${quiz.length}`;$('quizQuestion').textContent=q.q;$('quizFeedback').textContent='Choose an answer.';$('quizOptions').innerHTML=q.o.map((o,i)=>`<button class="quiz-option" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('');$('quizNext').disabled=true;$('quizNext').style.opacity='.5'}
+function chooseAnswer(i){if(selected!==-1)return;selected=i;let q=quiz[quizIndex];document.querySelectorAll('.quiz-option').forEach((b,j)=>{if(j===q.a)b.style.borderColor='#25966a';if(j===i&&i!==q.a)b.style.borderColor='#d66b75'});if(i===q.a){quizScore++;$('quizFeedback').textContent='Correct! '+q.e}else $('quizFeedback').textContent='Not quite. '+q.e;$('quizNext').disabled=false;$('quizNext').style.opacity='1'}
+function nextQuestion(){if(selected===-1)return;quizIndex++;selected=-1;renderQuiz()}function restartQuiz(){quizIndex=0;quizScore=0;selected=-1;renderQuiz()}
+function addTask(){let input=$('taskInput'),v=input.value.trim();if(!v)return;tasks.push({text:v,done:false});input.value='';save('tasks',tasks);renderTasks();renderHome()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;save('tasks',tasks);renderTasks();renderHome()}
+function deleteTask(i){tasks.splice(i,1);save('tasks',tasks);renderTasks();renderHome()}
+function renderTasks(){ $('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${esc(t.text)}</span><button class="btn ghost small" onclick="deleteTask(${i})">Remove</button></div>`).join(''):'<div class="empty">No tasks yet. Add one above.</div>'}
+function renderHome(){$('noteCount').textContent=notes.length;$('cardCount').textContent=cards.length;$('taskCount').textContent=tasks.filter(t=>t.done).length;$('recentMaterials').innerHTML=notes.length?notes.slice(0,3).map(n=>`<div class="task"><span><b>${esc(n.title)}</b><small style="display:block">${esc(n.subject)} · ${esc(n.date)}</small></span></div>`).join(''):'<div class="empty">Your notes will appear here.</div>';$('homeTasks').innerHTML=tasks.length?tasks.slice(0,4).map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${esc(t.text)}</span></div>`).join(''):'<div class="empty">No tasks yet. Add one in Tasks.</div>'}
+function setBreak(){clearInterval(timerInterval);timerSeconds=300;$('timerMode').textContent='Short break';$('timerStart').textContent='Start break';updateTimer()}
+function updateTimer(){$('timerDisplay').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
+function toggleTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;$('timerStart').textContent='Resume';return}$('timerStart').textContent='Pause';timerInterval=setInterval(()=>{timerSeconds--;updateTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;$('timerStart').textContent='Start again';toast('Session complete. Great work! 🎉')}},1000)}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerSeconds=1500;$('timerMode').textContent='Focus session';$('timerStart').textContent='Start focus';updateTimer()}
+
+function saveProfile(){profile={name:$('displayName').value.trim()||'Student',goal:$('studyGoal').value.trim()};save('profile',profile);updateProfile();toast('Profile saved.')}
+function updateProfile(){$('profileName').textContent=profile.name;$('avatar').textContent=profile.name[0].toUpperCase()}
+function exportData(){let data={notes,cards,tasks,profile};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nuvora-study-data.json';a.click();URL.revokeObjectURL(url)}
+function clearData(){if(!confirm('Delete all locally saved Nuvora data?'))return;notes=[];cards=[];tasks=[];profile={name:'Student',goal:''};['notes','cards','tasks','profile'].forEach(k=>localStorage.removeItem('nuvora_'+k));updateProfile();renderHome();renderNotes();renderTasks();renderFlash();toast('Demo data reset.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let hour=new Date().getHours();$('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+'! 👋';$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});updateProfile();renderHome();renderNotes();renderTasks();renderFlash();renderQuiz();updateTimer();
+</script>
+</body>
+</html>
